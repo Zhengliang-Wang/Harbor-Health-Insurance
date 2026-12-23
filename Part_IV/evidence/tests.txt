@@ -1,0 +1,16 @@
+PASS [('holdout', 89), ('initial', 300), ('later', 53)] | 569 separate diagnostic records | 6 assets | integrity OK
+PASS Matches Part III v1
+PASS Reject blank
+PASS Create quote
+PASS Reject early acceptance
+PASS Offer
+PASS Rollback on task failure
+PASS Issue once
+PASS Idempotent batch
+PASS Matches Part III v2
+PASS Stable price and new routing
+PASS Second product
+PASS Malformed
+PASS Duplicate
+PASS Overlap
+PASS Database integrity

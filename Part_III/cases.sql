@@ -1,0 +1,30 @@
+BEGIN;
+INSERT INTO account VALUES
+(1,'CO','XYZ Corp','123 Main St, Albany NY 12345'),(2,'NY','XYZ Corp','123 Main St, Albany NY 12345'),
+(3,'CO','St Jude','Orlando'),(4,'CO','Archdiocese','Orlando'),(5,'CO','Pepsi','HQ'),(6,'CO','Walmart','Columbus'),(7,'CO','Gene Auto Parts','NJ'),(8,'CO','St Mary','Orlando'),(9,'CO','Keith Garage','HQ'),(10,'CO','Cliff Garage','HQ'),(11,'CO','Scott Dry Cleaners','HQ'),(12,'CO','Gary Trucking','HQ'),(13,'CO','Dana Dry Cleaning','HQ'),(14,'CO','Scott Garage','HQ');
+INSERT INTO alias VALUES(1,7,'GroupMaster Columbus','Gene Auto Parts'),(2,7,'GroupMaster NY','Gene Auto NJ'),(3,7,'Flex','Gene Auto'),(4,7,'GroupMaster Columbus','Gene Auto Parts');
+INSERT INTO alias_detail VALUES(1,'Life','Gene Auto Parts|NJ|Life'),(2,'AH','Gene Auto NJ|NJ|AH'),(3,'FSA','Gene Auto|NJ|FSA'),(4,'Life','Gene Auto Parts|NJ|Life');
+INSERT INTO hierarchy VALUES(3,4,'GroupMaster'),(8,4,'GroupMaster'),(3,5,'Flex');
+INSERT INTO billing VALUES(1,'PO Box 1'),(2,'PO Box 2'),(3,'PO Box 3'),(4,'Keith Garage HQ');
+INSERT INTO administrator VALUES(1,'FSA specialist'),(2,'Life specialist'),(3,'AH specialist');
+INSERT INTO service SELECT 6,id,id,CASE id WHEN 1 THEN 'FSA' WHEN 2 THEN 'Life' ELSE 'AH' END,class FROM billing CROSS JOIN (SELECT 'Hourly' class UNION ALL SELECT 'Salary') WHERE id<4;
+INSERT INTO service VALUES(9,4,1,'FSA','All'),(10,4,1,'FSA','All'),(11,4,1,'FSA','All');
+INSERT INTO customer VALUES(1,'Shannon','Person'),(2,'Keith','Person'),(3,'Keith spouse','Person'),(4,'Twin A','Person'),(5,'Twin B','Person'),(6,'Daddy Warbucks','Person'),(7,'Warbucks Trust','Trust'),(8,'Warbucks son','Person'),(9,'Son spouse','Person'),(10,'Walt wife','Person'),(11,'Walt son','Person'),(12,'Pat','Person');
+INSERT INTO membership VALUES(12,1,'2025-01','2025-12'),(9,1,'2025-10','2026-05'),(12,1,'2026-06',NULL),(9,12,'2025-01',NULL),(13,2,'2025-01',NULL),(14,2,'2025-02',NULL),(13,12,'2025-01',NULL);
+INSERT INTO kin VALUES(6,8,'Son'),(8,9,'Spouse'),(2,3,'Spouse'),(2,4,'Child'),(2,5,'Child');
+INSERT INTO associate VALUES(1,'John'),(2,'Luis'),(3,'Adi'),(4,'Cliff'),(5,'Jim'),(6,'Keith'),(7,'Rob'),(8,'David'),(9,'Gerald'),(10,'Ken'),(11,'Pat'),(12,'Walt'),(13,'Dave');
+INSERT INTO link VALUES(1,2,'Broker'),(2,3,'Recruiter');
+INSERT INTO heir VALUES(12,10),(12,11),(13,11);
+INSERT INTO writing VALUES(1,1,'GA','G1'),(2,2,'GA','G2'),(3,3,'GA','G3'),(4,6,'GA','G6'),(5,6,'AL','A6');
+INSERT INTO manager VALUES(1,1,'0'),(2,2,'0'),(3,3,'0'),(4,4,'0'),(5,5,'0'),(6,5,'A');
+INSERT INTO upline VALUES(4,'DSC',4),(4,'RSC',7),(4,'SSC',8),(4,'TD',9),(6,'DSC',5),(6,'RSC',10),(6,'SSC',11),(6,'TD',9),(1,'DSC',4),(2,'DSC',4),(3,'DSC',4);
+INSERT INTO assignment VALUES(1,1,'Original'),(1,2,'Service'),(1,3,'Assisting'),(1,6,'Broker'),(2,1,'Service');
+INSERT INTO production VALUES('GA','Cliff','Rob','David'),('AL','South','Gulf','Alabama');
+INSERT INTO product VALUES(1,'Health'),(2,'Life'),(3,'Accident');
+INSERT INTO contract(id,product,issued) VALUES(1,1,'2023-01'),(2,1,'2024-01'),(3,2,'2024-02'),(4,3,'2024-03'),(5,1,'2025-03');
+INSERT INTO employment_policy VALUES(5,12,1,'2025-01');
+INSERT INTO party VALUES(1,2,'Owner'),(2,6,'Owner'),(2,7,'Payer'),(3,6,'Owner'),(4,8,'Owner'),(5,1,'Owner');
+INSERT INTO benefit VALUES(1,1,'Base'),(2,1,'Spouse'),(3,1,'Children'),(4,2,'Family'),(5,2,'Dread disease rider'),(6,3,'Life'),(7,4,'Accident'),(8,5,'Employee');
+INSERT INTO covered VALUES(1,2),(2,3),(3,4),(3,5),(4,8),(4,9),(5,8),(6,6),(7,8),(7,9),(8,1);
+INSERT INTO premium VALUES(1,1,1,'2023',10000,'GA'),(2,1,2,'2024',10000,'GA'),(3,2,2,'2024',5000,'GA'),(4,1,3,'2025',10000,'GA'),(5,2,3,'2025',5000,'GA'),(6,3,3,'2025',8000,'GA'),(7,8,6,'2025',12000,'AL');
+COMMIT;

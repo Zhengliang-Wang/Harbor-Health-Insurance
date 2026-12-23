@@ -1,0 +1,7 @@
+PASS database and file integrity
+PASS exported numeric and text predictions, version 1
+PASS exported numeric and text predictions, version 2
+[(5, 0, 25, 'SEARCH insight USING INDEX latest_insight (product=?)')]
+[(3, 0, 55, 'SEARCH quote USING COVERING INDEX open_work (status=?)')]
+[(2, 0, 86, 'SEARCH observation USING COVERING INDEX observation_partition (partition_name=?)')]
+PASS premature issuance rejected, offered policy issued once, one task

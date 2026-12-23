@@ -1,0 +1,23 @@
+digraph E {rankdir=LR;graph[bgcolor="white" nodesep=.24 ranksep=.65 pad=.25];node[fontname="Arial" fontsize=11 shape=box style="rounded,filled" color="#47707a"];edge[color="#5f7983" arrowhead=crow arrowsize=.65 fontname="Arial" fontsize=8];
+n0 [label="ProductPlanGuidelines\nPPGName · LineOfBusiness" fillcolor="#e6dafa"];
+n1 [label="ProductRider-h\nLineOfBusiness · SeriesName" fillcolor="#e6dafa"];
+n17 [label="ProductPlan-h\nLineOfBusiness · SeriesName" fillcolor="#e6dafa"];
+n18 [label="ProductSeries-h\nLineOfBusiness · SeriesName" fillcolor="#e6dafa"];
+n19 [label="Product-h\nLineOfBusiness · Description" fillcolor="#e6dafa"];
+n20 [label="ProductSeriesGuideline\nPSGName · LineOfBusiness" fillcolor="#e6dafa"];
+n38 [label="GovAgencyDefinition\nAgencyID · Definition" fillcolor="#e6dafa"];
+n39 [label="GovernmentAgency\nAgencyID · Name" fillcolor="#e6dafa"];
+n58 [label="ProductPlan_GovernmentAgency\nLineOfBusiness · SeriesName" fillcolor="#e6dafa"];
+n70 [label="RenewalQualifierRate\nSeriesName · LineOfBusiness" fillcolor="#e6dafa"];
+n71 [label="RateTier\nSeriesName · LineOfBusiness" fillcolor="#e6dafa"];
+n1 -> n0 [label=""];
+n17 -> n1 [label=""];
+n18 -> n17 [label=""];
+n19 -> n18 [label=""];
+n18 -> n20 [label=""];
+n38 -> n39 [label=""];
+n17 -> n58 [label=""];
+n39 -> n58 [label=""];
+n17 -> n70 [label=""];
+n70 -> n71 [label=""];
+}

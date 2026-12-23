@@ -1,0 +1,4 @@
+digraph G {rankdir=TB;graph[pad=.1 nodesep=.2 ranksep=.25];node[shape=box style="rounded,filled" fillcolor="#e6f3f0" fontname="Arial" fontsize=11 color="#356960" height=.33];edge[fontname="Arial" fontsize=10 color="#365566"];
+a[label="Customer requests a Health quote"];b[label="System checks product, rate and model version"];d[label="Valid request?" shape=diamond fillcolor="#fff1cf"];e[label="Return for correction"];f[label="Agent offers the saved price"];g[label="Customer accepts?" shape=diamond fillcolor="#fff1cf"];h[label="Leave offer unissued"];i[label="Issue one contract and create one service task"];j[label="Customer receives policy confirmation"];
+a->b->d;d->e[label="No"];e->a;d->f[label="Yes"];f->g;g->h[label="No"];g->i[label="Yes"];i->j;
+}

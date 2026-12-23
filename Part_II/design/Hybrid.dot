@@ -1,0 +1,5 @@
+digraph G {
+rankdir=LR; graph[pad=.15 nodesep=.34 ranksep=.5];node[shape=box style="rounded,filled" fontname="Arial" fontsize=12 color="#31615d" fillcolor="#edf7f4" margin=".14,.09"]; edge[color="#336662" fontname="Arial" fontsize=10 arrowhead=crow];
+product[label="Product\nPK id"]; bridge[label="Product dataset\nPK product + dataset\npurpose"]; d[label="Dataset\nPK id\norigin, endpoint"];a[label="Asset\nPK id\npath, format, digest"];l[label="Lineage\nPK parent + child\nmethod"];o[label="Observation\nPK asset + record\nBMI, BP, target, partition"];
+product->bridge;d->bridge;d->a;a->l[label="input"];a->l[label="output"];a->o
+}

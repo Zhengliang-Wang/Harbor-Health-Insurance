@@ -1,0 +1,4 @@
+digraph G {
+rankdir=LR;graph[pad=.15];node[shape=box style="rounded,filled" fontname="Arial" fontsize=12 color="#385568" fillcolor="#eef4fb"];edge[color="#385568"];
+"Source CSVs\nand descriptions"->"Raw files";"Generated notes"->"Raw files";"Raw files"->"Parse and\ncross-check"->"Curated features";"Curated features"->"SQLite catalog";"Raw files"->"SQLite catalog";"SQLite catalog"->"Product evidence";"Raw files"->"Private Azure copy\nOptional transfer" [style=dashed];"Curated features"->"Private Azure copy\nOptional transfer" [style=dashed];
+}
